@@ -1,0 +1,36 @@
+{
+  "name": "listencraft",
+  "productName": "ListenCraft",
+  "version": "1.0.0",
+  "description": "本地优先的英语听力训练工作台",
+  "private": true,
+  "type": "module",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "prepare:assets": "node scripts/resources.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && electron .",
+    "check": "tsc --noEmit",
+    "format": "prettier --write src desktop shared scripts/*.mjs tests",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:desktop": "node tests/e2e.mjs && node tests/persistence.mjs && node tests/subtitle-follow.mjs && node tests/dialogue.mjs",
+    "package": "npm run check && npm run build && node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "@electron/asar": "^4.0.1",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "7zip-bin": "5.2.0",
+    "electron": "43.9.2",
+    "esbuild": "^0.27.0",
+    "lucide-react": "^0.577.0",
+    "playwright-core": "^1.60.0",
+    "prettier": "^3.7.4",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "resedit": "^3.0.0",
+    "sharp": "^0.34.4",
+    "typescript": "~5.9.3"
+  }
+}
